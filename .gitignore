@@ -50,5 +50,7 @@ next-env.d.ts
 /*-after.png
 
 # Raw/unprocessed assets directory (public/assets is used for web assets)
-/assets/
+/assets/*
+!/assets/BOARD RELEASE/
+!/assets/BOARD RELEASE/**
 
