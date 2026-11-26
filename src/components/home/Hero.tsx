@@ -80,11 +80,11 @@ export function Hero() {
       className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-[var(--background)] px-4 sm:px-8 lg:px-12 pt-24 sm:pt-28 pb-8 sm:pb-10"
       aria-label="Hero Section"
     >
-      {/* Background Image: team photo with rich navy gradient (stronger at bottom/left, faces stay bright) */}
+      {/* Background Image: event photo with rich navy gradient (stronger at bottom/left, faces stay bright) */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none">
         <Image
-          src="/assets/team-photo.jpg"
-          alt="Rotaract Club of Karpagam Academy of Higher Education Team Photo"
+          src="/assets/event-pic.jpeg"
+          alt="Rotaract Club of Karpagam Academy of Higher Education Event Photo"
           fill
           priority
           sizes="100vw"
