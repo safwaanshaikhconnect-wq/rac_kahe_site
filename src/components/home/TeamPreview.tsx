@@ -82,7 +82,7 @@ export function TeamPreview() {
 
               <p className="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed font-normal mb-8">
                 The Rotaract Club of Karpagam Academy of Higher Education is led
-                by 23 dedicated student officers and avenue directors coordinating
+                by 26 dedicated student officers, advisors, and directors coordinating
                 civic engagement across Coimbatore and District 3206.
               </p>
             </div>
@@ -92,7 +92,7 @@ export function TeamPreview() {
                 href="/team"
                 className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--foreground)] hover:text-[var(--gold)] group transition-colors duration-200"
               >
-                <span>Meet all 23 board officers</span>
+                <span>Meet all 26 board officers</span>
                 <ArrowUpRight
                   size={16}
                   className="text-[var(--gold)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
@@ -137,7 +137,7 @@ export function TeamPreview() {
 
             {/* Quick summary link */}
             <div className="mt-8 flex items-center justify-between text-xs text-[var(--muted-foreground)] font-mono">
-              <span>Roster: 23 Officers</span>
+              <span>Roster: 26 Officers & Advisors</span>
               <span>Rotary District 3206</span>
             </div>
           </div>

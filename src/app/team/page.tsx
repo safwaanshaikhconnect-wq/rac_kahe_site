@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import { CLUB, TEAM, type TeamMember } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Board of Directors",
-  description: `Meet the 23 board members and directors of ${CLUB.name} for Rotary Year 2026–27.`,
+  description: `Meet the 26 board members, advisors, and directors of ${CLUB.name} for Rotary Year 2026–27.`,
 };
 
 function groupByDepartment(
@@ -19,6 +20,7 @@ function groupByDepartment(
 }
 
 const DEPT_ORDER = [
+  "Institutional & Advisory",
   "Secretariat & Executive",
   "Special Portfolios",
   "District Priority Projects",
@@ -61,7 +63,7 @@ export default function TeamPage() {
             The 2026–27 Board.
           </h1>
           <p className="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed">
-            The 23 rostered officers and avenue directors executing {CLUB.name}&apos;s
+            The 26 rostered officers, advisors, and avenue directors executing {CLUB.name}&apos;s
             vision across Coimbatore and Rotary District 3206.
           </p>
         </div>
@@ -72,30 +74,48 @@ export default function TeamPage() {
             <div key={dept}>
               <div className="flex items-center justify-between border-b border-[var(--border)] pb-3 mb-6">
                 <h2 className="text-xs font-mono uppercase tracking-widest text-[var(--gold)] font-bold">
-                  // {dept}
+                  {dept}
                 </h2>
                 <span className="text-[11px] font-mono text-[var(--muted-foreground)]">
                   {grouped[dept].length} Officers
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {grouped[dept].map((member) => (
                   <div
                     key={`${member.name}-${member.role}`}
-                    className="p-5 sm:p-6 rounded-[3px] bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--border-gold)] transition-colors flex flex-col justify-between"
+                    className="group rounded-[4px] bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--border-gold)] transition-all duration-300 overflow-hidden flex flex-col justify-between"
                   >
-                    <div>
-                      <p className="text-xs font-mono uppercase tracking-wider text-[var(--gold)] mb-1.5">
-                        {member.role}
-                      </p>
-                      <h3 className="font-display text-lg font-bold text-[var(--foreground)] tracking-tight">
-                        {member.name}
-                      </h3>
-                    </div>
-                    <div className="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between text-[11px] font-mono text-[var(--muted-foreground)]">
-                      <span>{member.tenure}</span>
-                      <span>District 3206</span>
+                    {/* Member Poster / Photo */}
+                    {member.image && (
+                      <div className="relative w-full aspect-[4/5] bg-[var(--surface-2)] overflow-hidden">
+                        <Image
+                          src={member.image}
+                          alt={`${member.name} - ${member.role}`}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                          loading="lazy"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface)] via-transparent to-transparent opacity-40 pointer-events-none" />
+                      </div>
+                    )}
+
+                    {/* Member Details */}
+                    <div className="p-5 sm:p-6 flex flex-col justify-between flex-1">
+                      <div>
+                        <p className="text-xs font-mono uppercase tracking-wider text-[var(--gold)] mb-1.5 font-medium">
+                          {member.role}
+                        </p>
+                        <h3 className="font-display text-lg sm:text-xl font-bold text-[var(--foreground)] tracking-tight group-hover:text-[var(--gold-light)] transition-colors">
+                          {member.name}
+                        </h3>
+                      </div>
+                      <div className="mt-5 pt-3 border-t border-[var(--border)] flex items-center justify-between text-[11px] font-mono text-[var(--muted-foreground)]">
+                        <span>{member.tenure}</span>
+                        <span className="text-[var(--gold)]/80">District 3206</span>
+                      </div>
                     </div>
                   </div>
                 ))}
