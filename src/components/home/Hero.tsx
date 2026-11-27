@@ -80,15 +80,15 @@ export function Hero() {
       className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-[var(--background)] px-4 sm:px-8 lg:px-12 pt-24 sm:pt-28 pb-8 sm:pb-10"
       aria-label="Hero Section"
     >
-      {/* Background Image: event photo with rich navy gradient (stronger at bottom/left, faces stay bright) */}
+      {/* Background Image: club group photo with rich navy gradient (stronger at bottom/left, faces stay bright) */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none">
         <Image
-          src="/assets/event-pic.jpeg"
-          alt="Rotaract Club of Karpagam Academy of Higher Education Event Photo"
+          src="/assets/group-pic1.jpeg"
+          alt="Rotaract Club of Karpagam Academy of Higher Education Group Photo"
           fill
-          priority
+          preload
           sizes="100vw"
-          className="object-cover object-center sm:object-[center_35%] opacity-40 filter contrast-[1.12] brightness-[0.94]"
+          className="object-cover object-center sm:object-[center_58%] opacity-40 filter contrast-[1.12] brightness-[0.94]"
         />
         {/* Navy gradient overlay: stronger at bottom and left for text legibility, keeping faces bright */}
         <div className="absolute inset-0 hero-navy-overlay" />
