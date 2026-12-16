@@ -48,43 +48,264 @@ export const STATS: StatItem[] = [
   { id: "years", value: "5+", label: "Years of Active Service" },
   { id: "district", value: "3206", label: "Rotary District", highlight: true },
   { id: "avenues", value: "5", label: "Avenues of Service" },
-  { id: "projects", value: "50+", label: "Projects Delivered", highlight: true },
+  { id: "projects", value: "65+", label: "Projects Delivered", highlight: true },
   { id: "members", value: "23", label: "Active Board Members" },
 ];
 
 export interface ProjectItem {
   id: string;
   title: string;
-  avenue: string;
+  subtitle: string;
+  avenue:
+    | "Community Service"
+    | "District Priority Projects"
+    | "Club Service"
+    | "Professional Development";
   summary: string;
+  description: string;
+  impact: string;
   year: string;
+  date?: string;
+  location: string;
+  metric?: string;
+  partners?: string;
   status: "Active" | "Completed" | "Planning";
+  isFlagship?: boolean;
+  coverImage: string;
+  photos: string[];
 }
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "dpp-branding",
-    title: "District Priority Projects & Media Branding",
-    avenue: "Special Portfolios",
-    summary: "Strategic district-level initiative executing priority social outreach campaigns and digital media documentation.",
-    year: "RY 2026–27",
-    status: "Active",
-  },
-  {
-    id: "community-plate",
-    title: "Community Outreach & Sustenance Drive",
+    id: "flowcontrol",
+    title: "Project FlowControl",
+    subtitle: "Managing Traffic, Saving Lives",
     avenue: "Community Service",
-    summary: "Grassroots service drive addressing community nutrition, healthcare assistance, and public welfare across Coimbatore.",
+    status: "Active",
     year: "RY 2026–27",
-    status: "Completed",
+    date: "52 Weeks · 2 Days/Week",
+    location: "L&T Pollachi Junction, Eachanari",
+    metric: "52 Weeks · 104 Deployments",
+    partners: "Local Traffic Police",
+    isFlagship: true,
+    summary:
+      "Our biggest commitment and flagship community service project — volunteering alongside traffic police 2 days a week for a full year at L&T Pollachi Junction, Eachanari.",
+    description:
+      "Conducted during peak traffic hours (8:30–9:30 AM and 4:30–5:30 PM) across 52 weeks and 104 deployments in coordination with traffic police. Rotaractors actively regulate traffic flow, guide pedestrians, reduce congestion, and promote helmet, seat belt, and road safety discipline.",
+    impact:
+      "Delivered smoother peak-hour traffic movement, improved pedestrian safety, stronger civic collaboration between youth volunteers and traffic police, and hands-on leadership, teamwork, and real-time decision-making for Rotaractors.",
+    coverImage: "/assets/projects/flowcontrol/1.webp",
+    photos: [
+      "/assets/projects/flowcontrol/1.webp",
+      "/assets/projects/flowcontrol/2.webp",
+      "/assets/projects/flowcontrol/3.webp",
+      "/assets/projects/flowcontrol/4.webp",
+      "/assets/projects/flowcontrol/5.webp",
+      "/assets/projects/flowcontrol/6.webp",
+    ],
   },
   {
-    id: "prof-summit",
-    title: "Leadership & Professional Career Conclave",
-    avenue: "Professional Development",
-    summary: "Industry interaction workshops providing technical skills, interview preparation, and corporate mentorship to collegiate youth.",
+    id: "paper-trail",
+    title: "The Paper Trail",
+    subtitle: "Save Trees, Use Tissues Wisely",
+    avenue: "District Priority Projects",
+    status: "Completed",
     year: "RY 2026–27",
-    status: "Planning",
+    date: "Nov 16–22, 2026",
+    location: "150+ Hotels across Coimbatore",
+    metric: "150+ Partner Hotels",
+    partners:
+      "Rotary Club of Coimbatore South & Coimbatore District Hoteliers Association",
+    summary:
+      "Week-long environmental awareness campaign across 150+ hotels in Coimbatore encouraging responsible tissue usage and tree conservation.",
+    description:
+      "Organised jointly with the Rotary Club of Coimbatore South and the Coimbatore District Hoteliers Association from 16th to 22nd November 2026, engaging hotel management, staff, and diners to cut unnecessary tissue paper waste.",
+    impact:
+      "Extended practical conservation habits across Coimbatore's hospitality sector, highlighting the direct link between everyday paper wastage and protecting trees.",
+    coverImage: "/assets/projects/paper-trail/1.webp",
+    photos: [
+      "/assets/projects/paper-trail/1.webp",
+      "/assets/projects/paper-trail/2.webp",
+      "/assets/projects/paper-trail/3.webp",
+    ],
+  },
+  {
+    id: "meridian",
+    title: "MERIDIAN — 5th Installation",
+    subtitle: "Ascending the Pinnacle of Purpose",
+    avenue: "Club Service",
+    status: "Completed",
+    year: "RY 2026–27",
+    location: "KAHE Campus, Coimbatore",
+    metric: "5th Installation Ceremony",
+    partners: "Rotary Club of Coimbatore South",
+    summary:
+      "The 5th Installation Ceremony welcoming Rtr. Mohammed Safwaan as President and formally inducting the Rotary Year 2026–27 Board of Directors.",
+    description:
+      "Sponsored by the Rotary Club of Coimbatore South (RID 3206), MERIDIAN gathered Rotaractors, faculty coordinators, Rotary dignitaries, and guests to honour outgoing leadership and inaugurate a new chapter of service and fellowship.",
+    impact:
+      "Strengthened continuity in club leadership and reinforced the bond between Rotaract, Rotary, and the KAHE academic community for Rotary Year 2026–27.",
+    coverImage: "/assets/projects/meridian/1.webp",
+    photos: [
+      "/assets/projects/meridian/1.webp",
+      "/assets/projects/meridian/2.webp",
+      "/assets/projects/meridian/3.webp",
+    ],
+  },
+  {
+    id: "gear-up",
+    title: "Gear Up",
+    subtitle: "Inter-Club Biking & Fellowship Showcase",
+    avenue: "District Priority Projects",
+    status: "Completed",
+    year: "RY 2026–27",
+    date: "November 14, 2026",
+    location: "KAHE V Block, Coimbatore",
+    partners: "Rotaract Club of Coimbatore Cosmopolitan & Bikers Club CBE",
+    summary:
+      "Collaborative campus meet uniting Rotaract clubs, students, and Bikers Club CBE to celebrate motorcycling culture and build community fellowship.",
+    description:
+      "Organised with the Rotaract Club of Coimbatore Cosmopolitan and Bikers Club CBE on 14th November 2026 at KAHE V Block, creating an interactive platform for riders and students to exchange stories and connect.",
+    impact:
+      "Strengthened inter-club relationships and fostered active collaboration, networking, and fellowship between collegiate youth and Coimbatore's biking community.",
+    coverImage: "/assets/projects/gear-up/1.webp",
+    photos: [
+      "/assets/projects/gear-up/1.webp",
+      "/assets/projects/gear-up/2.webp",
+      "/assets/projects/gear-up/3.webp",
+      "/assets/projects/gear-up/4.webp",
+    ],
+  },
+  {
+    id: "empowered",
+    title: "EmpowerEd",
+    subtitle: "Government Kindergarten Infrastructure Support",
+    avenue: "Community Service",
+    status: "Active",
+    year: "RY 2026–27",
+    location: "Government Kindergarten, Coimbatore",
+    metric: "20 Plants & Essential Facilities",
+    summary:
+      "Sustained community development project upgrading a government kindergarten with a shoe rack, 20 plants, and a footmat for a cleaner, greener classroom.",
+    description:
+      "Launched under RID 3206 to improve existing infrastructure at a local government kindergarten with ongoing plans for continued maintenance and gradual facility upgrades.",
+    impact:
+      "Improved daily organization and hygiene, introduced greenery to encourage environmental awareness, and created a welcoming child-friendly learning space.",
+    coverImage: "/assets/projects/empowered/1.webp",
+    photos: [
+      "/assets/projects/empowered/1.webp",
+      "/assets/projects/empowered/2.webp",
+      "/assets/projects/empowered/3.webp",
+    ],
+  },
+  {
+    id: "thiruvonam-aagosham",
+    title: "Thiruvonam Aagosham",
+    subtitle: "Joint Inter-Club Onam Celebration",
+    avenue: "Club Service",
+    status: "Completed",
+    year: "RY 2026–27",
+    location: "Coimbatore",
+    metric: "130+ Rotaractors · 10 Clubs",
+    partners: "10 Coimbatore Rotaract Clubs",
+    summary:
+      "Vibrant 10-club Onam festival bringing together 130+ Rotaractors for traditional games, collective Pookolam, Maveli appearance, and cultural dance.",
+    description:
+      "Jointly presented by Rotaract Clubs across Coimbatore (Cosmopolitan, Crystals, Millenium, Sparks, Texcity, Unique, KAHE, KPR CAS, KPRIET, Saibaba Colony, and Young Vibrants), packed with traditional games, floral Pookolam, live performances, and a DJ session.",
+    impact:
+      "Celebrated cultural heritage and inclusivity, enabling members from different clubs to step beyond their circles and connect as one Rotaract family.",
+    coverImage: "/assets/projects/thiruvonam-aagosham/1.webp",
+    photos: [
+      "/assets/projects/thiruvonam-aagosham/1.webp",
+      "/assets/projects/thiruvonam-aagosham/2.webp",
+      "/assets/projects/thiruvonam-aagosham/3.webp",
+    ],
+  },
+  {
+    id: "blueprint",
+    title: "The Blueprint",
+    subtitle: "Hands-On Project Ideation & Design Workshop",
+    avenue: "Professional Development",
+    status: "Completed",
+    year: "RY 2026–27",
+    date: "October 12, 2026",
+    location: "KAHE Campus",
+    summary:
+      "Practical ideation workshop guiding students through problem discovery, structured brainstorming, research, and real-world project design.",
+    description:
+      "Organized on 12th October 2026 at the KAHE Campus, students collaborated in teams across every stage of project planning to transform observations into structured service concepts.",
+    impact:
+      "Sharpened creative problem-solving, teamwork, and project-planning skills, motivating students to turn ideas into practical community initiatives.",
+    coverImage: "/assets/projects/blueprint/1.webp",
+    photos: [
+      "/assets/projects/blueprint/1.webp",
+      "/assets/projects/blueprint/2.webp",
+      "/assets/projects/blueprint/3.webp",
+    ],
+  },
+  {
+    id: "feedforward",
+    title: "FeedForward",
+    subtitle: "Community Meal Distribution Drive",
+    avenue: "Community Service",
+    status: "Completed",
+    year: "RY 2026–27",
+    date: "September 30, 2026",
+    location: "Across Coimbatore",
+    metric: "20 Meals Distributed",
+    summary:
+      "Direct social service drive delivering freshly prepared meals and warm conversation to 20 individuals in need across Coimbatore.",
+    description:
+      "Conducted on 30th September across multiple neighbourhoods in Coimbatore, Rotaractors personally met recipients, distributed meals, and worked together to share care and nourishment.",
+    impact:
+      "Provided direct meals to 20 people while nurturing empathy, teamwork, and grassroots social responsibility among student volunteers.",
+    coverImage: "/assets/projects/feedforward/1.webp",
+    photos: [
+      "/assets/projects/feedforward/1.webp",
+      "/assets/projects/feedforward/2.webp",
+    ],
+  },
+  {
+    id: "cleanathon",
+    title: "Cleanathon",
+    subtitle: "Saibaba Colony Dry-Waste Cleanup Drive",
+    avenue: "Community Service",
+    status: "Completed",
+    year: "RY 2026–27",
+    date: "October 2, 2026",
+    location: "Saibaba Colony, Coimbatore",
+    summary:
+      "Early-morning 6:00 AM dry-waste cleanup drive across Saibaba Colony fostering civic stewardship and Rotaract fellowship.",
+    description:
+      "Held at 6:00 AM on 2nd October 2026 around Saibaba Colony, Coimbatore, Rotaractors gathered to clear dry waste from public areas and uphold neighbourhood cleanliness.",
+    impact:
+      "Left local surroundings visibly cleaner while reinforcing civic obligation and strong camaraderie among participating volunteers.",
+    coverImage: "/assets/projects/cleanathon/1.webp",
+    photos: [
+      "/assets/projects/cleanathon/1.webp",
+      "/assets/projects/cleanathon/2.webp",
+    ],
+  },
+  {
+    id: "speak-to-stun",
+    title: "Speak To Stun — Session 2",
+    subtitle: "Public Speaking & Communication Forum",
+    avenue: "Professional Development",
+    status: "Completed",
+    year: "RY 2026–27",
+    date: "August 5, 2026",
+    location: "Open Auditorium, KAHE",
+    summary:
+      "Interactive Professional Service session helping students overcome stage fear and sharpen public speaking and audience engagement.",
+    description:
+      "Held on 5th August 2026 at the Open Auditorium, combining speaking exercises, interactive peer discussions, and lively communication activities.",
+    impact:
+      "Strengthened stage confidence, audience engagement, and interpersonal communication skills for emerging collegiate leaders.",
+    coverImage: "/assets/projects/speak-to-stun/1.webp",
+    photos: [
+      "/assets/projects/speak-to-stun/1.webp",
+      "/assets/projects/speak-to-stun/2.webp",
+    ],
   },
 ];
 
@@ -159,7 +380,7 @@ export const PRESIDENTS: PresidentItem[] = [
     name: "Rtr. Mohammed Safwaan",
     role: "President",
     theme: "Rise with Purpose, Soar with Impact",
-    milestone: "Expansion of District Priority Projects, Digital Media Architecture, and 50+ Club Initiatives",
+    milestone: "Expansion of District Priority Projects, Digital Media Architecture, and 65+ Club Initiatives",
     isCurrent: true,
   },
   {

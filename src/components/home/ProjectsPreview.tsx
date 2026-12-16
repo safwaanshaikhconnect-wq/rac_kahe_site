@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
@@ -75,7 +76,7 @@ export function ProjectsPreview() {
             href="/projects"
             className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--gold)] hover:text-[var(--gold-light)] group transition-colors duration-200 self-start sm:self-auto"
           >
-            <span>Explore all 50+ projects</span>
+            <span>Explore all 65+ projects</span>
             <ArrowUpRight
               size={16}
               className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
@@ -85,77 +86,108 @@ export function ProjectsPreview() {
 
         {/* Asymmetrical Magazine Layout: Featured Showcase + Compact Rows */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left Column (7 cols): Featured Project Showcase */}
+          {/* Left Column (7 cols): Featured Flagship Showcase */}
           {featured && (
-            <div className="lg:col-span-7 rounded-[4px] bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--border-gold)] p-7 sm:p-10 flex flex-col justify-between transition-colors duration-200">
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-6">
-                  <span className="text-[11px] font-mono tracking-wider uppercase px-2.5 py-1 rounded-[2px] bg-[var(--surface-2)] text-[var(--gold)] font-bold">
-                    {featured.avenue}
+            <Link
+              href="/projects"
+              className="group lg:col-span-7 rounded-[4px] bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--border-gold)] overflow-hidden flex flex-col justify-between transition-colors duration-200"
+            >
+              <div className="relative w-full aspect-[16/9] bg-[var(--surface-2)] overflow-hidden">
+                <Image
+                  src={featured.coverImage}
+                  alt={`${featured.title} — ${featured.subtitle}`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface)] via-[var(--background)]/25 to-transparent pointer-events-none" />
+                <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono tracking-wider uppercase px-2.5 py-1 rounded-[2px] bg-[var(--gold)] text-[var(--background)] font-extrabold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--cranberry)]" />
+                    Flagship &middot; {featured.metric ?? featured.avenue}
                   </span>
-                  <span className="text-[11px] font-mono tracking-wider uppercase text-[var(--gold)] font-semibold flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--gold)]" />
-                    {featured.status}
+                  <span className="text-[11px] font-mono tracking-wider uppercase px-2.5 py-1 rounded-[2px] bg-[var(--background)]/85 border border-[var(--border)] text-[var(--gold)] font-semibold">
+                    {featured.photos.length} Photos
                   </span>
                 </div>
-
-                <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--foreground)] tracking-tight uppercase leading-tight mb-4">
-                  {featured.title}
-                </h3>
-
-                <p className="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed mb-8">
-                  {featured.summary}
-                </p>
               </div>
 
-              <div className="pt-6 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono text-[var(--muted-foreground)]">
-                <span>Rotary District 3206 Priority</span>
-                <span className="text-[var(--foreground)] font-semibold">
-                  {featured.year}
-                </span>
+              <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--foreground)] tracking-tight uppercase leading-tight mb-2 group-hover:text-[var(--gold-light)] transition-colors">
+                    {featured.title}
+                  </h3>
+                  <p className="text-xs font-mono uppercase tracking-wider text-[var(--gold)] mb-4">
+                    {featured.subtitle}
+                  </p>
+                  <p className="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed mb-6">
+                    {featured.summary}
+                  </p>
+                </div>
+
+                <div className="pt-5 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono text-[var(--muted-foreground)]">
+                  <span>{featured.location}</span>
+                  <span className="text-[var(--foreground)] font-semibold">
+                    {featured.year}
+                  </span>
+                </div>
               </div>
-            </div>
+            </Link>
           )}
 
           {/* Right Column (5 cols): 2 Compact Rows + Quick Link */}
           <div className="lg:col-span-5 flex flex-col gap-6 justify-between">
             {listProjects.map((proj, idx) => (
-              <div
+              <Link
                 key={proj.id}
-                className="rounded-[4px] bg-[var(--surface)]/70 border border-[var(--border)] hover:border-[var(--border-gold)] p-6 sm:p-7 transition-colors duration-200 flex flex-col justify-between"
+                href="/projects"
+                className="group rounded-[4px] bg-[var(--surface)]/70 border border-[var(--border)] hover:border-[var(--border-gold)] p-5 sm:p-6 transition-colors duration-200 flex flex-col justify-between"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-[2px] bg-[var(--surface-2)] text-[var(--muted-foreground)]">
-                      {proj.avenue}
-                    </span>
-                    <span className="text-[10px] font-mono text-[var(--muted-foreground)]">
-                      0{idx + 2} // {proj.status}
-                    </span>
+                <div className="flex items-start gap-4">
+                  <div className="relative w-20 h-20 shrink-0 rounded-[3px] overflow-hidden bg-[var(--surface-2)] border border-[var(--border)]">
+                    <Image
+                      src={proj.coverImage}
+                      alt={proj.title}
+                      fill
+                      sizes="96px"
+                      className="object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                    />
                   </div>
-                  <h4 className="font-display text-lg sm:text-xl font-bold text-[var(--foreground)] tracking-tight uppercase leading-snug mb-2">
-                    {proj.title}
-                  </h4>
-                  <p className="text-xs sm:text-sm text-[var(--muted-foreground)] line-clamp-2 leading-relaxed">
-                    {proj.summary}
-                  </p>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-[2px] bg-[var(--surface-2)] text-[var(--muted-foreground)] truncate">
+                        {proj.avenue}
+                      </span>
+                      <span className="text-[10px] font-mono text-[var(--muted-foreground)] shrink-0">
+                        0{idx + 2} // {proj.status}
+                      </span>
+                    </div>
+                    <h4 className="font-display text-lg font-bold text-[var(--foreground)] tracking-tight uppercase leading-snug mb-1 group-hover:text-[var(--gold-light)] transition-colors">
+                      {proj.title}
+                    </h4>
+                    <p className="text-xs text-[var(--muted-foreground)] line-clamp-2 leading-relaxed">
+                      {proj.summary}
+                    </p>
+                  </div>
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between text-[11px] font-mono text-[var(--muted-foreground)]">
-                  <span>{proj.year}</span>
-                  <span className="text-[var(--gold)] font-medium">District 3206</span>
+                  <span>{proj.metric ?? proj.year}</span>
+                  <span className="text-[var(--gold)] font-medium">
+                    {proj.photos.length} Photos &rarr;
+                  </span>
                 </div>
-              </div>
+              </Link>
             ))}
 
             {/* Bottom Archive Banner */}
             <div className="p-5 rounded-[4px] border border-dashed border-[var(--border)] bg-[var(--surface)]/30 flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">
-                  Complete Project Archives
+                  10 Highlighted &middot; 65+ Projects Delivered
                 </p>
                 <p className="text-[11px] text-[var(--muted-foreground)]">
-                  Track records, volunteer statistics, and reports
+                  Flagship highlights, field photos, and measured impact
                 </p>
               </div>
               <Link
