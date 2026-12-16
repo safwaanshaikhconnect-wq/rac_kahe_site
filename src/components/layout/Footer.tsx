@@ -22,13 +22,13 @@ export function Footer() {
           {/* Brand & Identity (5 cols) */}
           <div className="md:col-span-5">
             <div className="flex items-center gap-3 mb-4">
-              <div className="relative h-8 w-auto">
+              <div className="relative h-9 sm:h-10 w-auto shrink-0 flex items-center">
                 <Image
-                  src="/assets/district-3206-logo.png"
-                  alt="Rotary District 3206"
-                  width={90}
-                  height={32}
-                  className="object-contain brightness-110"
+                  src="/assets/main_logo.png"
+                  alt="Rotaract Club of Karpagam Academy of Higher Education Logo"
+                  width={130}
+                  height={48}
+                  className="h-9 sm:h-10 w-auto object-contain brightness-110"
                 />
               </div>
               <span className="text-[var(--gold)] text-xs font-mono font-medium tracking-widest uppercase">
