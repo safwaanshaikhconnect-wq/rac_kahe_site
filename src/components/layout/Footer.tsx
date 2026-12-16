@@ -9,6 +9,7 @@ const FOOTER_NAV = [
   { label: "About Us", href: "/about" },
   { label: "Projects & Impact", href: "/projects" },
   { label: "Leadership Heritage", href: "/history" },
+  { label: "Annual Scrapbooks", href: "/#scrapbooks" },
   { label: "Board of Directors", href: "/team" },
   { label: "Join & Contact", href: "/contact" },
 ];
@@ -85,17 +86,9 @@ export function Footer() {
                 className="flex items-center justify-between text-xs sm:text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors p-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--gold)]/40"
               >
                 <span>Instagram</span>
-                <span className="text-[11px] text-[var(--gold)]">@rotaract_kahe</span>
-              </a>
-
-              <a
-                href={CLUB.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between text-xs sm:text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors p-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--gold)]/40"
-              >
-                <span>LinkedIn</span>
-                <ArrowUpRight size={14} className="text-[var(--muted-foreground)]" />
+                <span className="text-[11px] text-[var(--gold)]">
+                  {CLUB.socials.instagramHandle}
+                </span>
               </a>
 
               <a

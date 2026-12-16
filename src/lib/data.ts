@@ -1,6 +1,7 @@
 export interface ClubInfo {
   name: string;
   shortName: string;
+  clubId: string;
   district: string;
   rotaryYear: string;
   motto: string;
@@ -11,7 +12,8 @@ export interface ClubInfo {
   sponsorClub: string;
   socials: {
     instagram: string;
-    linkedin: string;
+    instagramHandle: string;
+    linkedin?: string;
     email: string;
   };
 }
@@ -19,18 +21,19 @@ export interface ClubInfo {
 export const CLUB: ClubInfo = {
   name: "Rotaract Club of Karpagam Academy of Higher Education",
   shortName: "Rotaract KAHE",
+  clubId: "8824843",
   district: "Rotary District 3206",
   rotaryYear: "2026–27",
   motto: "Service Above Self",
   tagline: "Rise with Purpose, Soar with Impact",
-  founded: 2015,
+  founded: 2022,
   location: "Coimbatore, Tamil Nadu, India",
   institution: "Karpagam Academy of Higher Education",
-  sponsorClub: "Rotary Club of Coimbatore",
+  sponsorClub: "Rotary Club of Coimbatore South",
   socials: {
-    instagram: "https://instagram.com",
-    linkedin: "https://linkedin.com",
-    email: "rotaractkahe@example.com",
+    instagram: "https://www.instagram.com/rac_kahe/",
+    instagramHandle: "@rac_kahe",
+    email: "rackahe@gmail.com",
   },
 };
 
@@ -164,24 +167,75 @@ export const PRESIDENTS: PresidentItem[] = [
     year: "RY 2025–26",
     name: "Rtr. Karthick Chandrasekar",
     role: "Immediate Past President",
-    theme: "[TODO Theme 2025–26]",
+    theme: "EGAM",
     milestone: "Campus-wide blood donation drives, community health outreach, and district recognitions",
   },
   {
     id: "pres-2425",
     year: "RY 2024–25",
-    name: "Rtr. [TODO Past President Name]",
+    name: "Rtr. Vignesh",
     role: "Past President",
-    theme: "[TODO Theme 2024–25]",
+    theme: "A S S E R T : Assert, Manifest, Vanquish",
     milestone: "Establishment of specialized avenue mentorship programs and inter-collegiate conclaves",
   },
   {
-    id: "pres-charter",
-    year: "RY 2015–16",
-    name: "Rtr. [TODO Charter President Name]",
+    id: "pres-2324",
+    year: "RY 2023–24",
+    name: "Rtr. Hari Prasath",
+    role: "Past President",
+    theme: "Rise Together, Soar Beyond",
+    milestone: "Strengthening club fellowship, district participation, and community impact initiatives",
+  },
+  {
+    id: "pres-2223",
+    year: "RY 2022–23",
+    name: "Rtr. Akash Wilson",
     role: "Charter President",
-    theme: "Charter Year & Inception",
     milestone: "Official chartering of the Rotaract Club of Karpagam Academy of Higher Education under District 3206",
+  },
+];
+
+export interface ScrapbookItem {
+  id: string;
+  year: string;
+  title: string;
+  president: string;
+  theme?: string;
+  file: string;
+  downloadName: string;
+  fileSize: string;
+}
+
+export const SCRAPBOOKS: ScrapbookItem[] = [
+  {
+    id: "sb-2526",
+    year: "RY 2025–26",
+    title: "Annual Club Scrapbook 2025–26",
+    president: "Rtr. Karthick Chandrasekar",
+    theme: "EGAM",
+    file: "/assets/scrapbooks/rac-kahe-scrapbook-25-26.pdf",
+    downloadName: "RaC_KAHE_Scrapbook_25-26.pdf",
+    fileSize: "12.9 MB",
+  },
+  {
+    id: "sb-2425",
+    year: "RY 2024–25",
+    title: "Annual Club Scrapbook 2024–25",
+    president: "Rtr. Vignesh",
+    theme: "A S S E R T : Assert, Manifest, Vanquish",
+    file: "/assets/scrapbooks/rac-kahe-scrapbook-24-25.pdf",
+    downloadName: "RaC_KAHE_Scrapbook_24-25.pdf",
+    fileSize: "19.1 MB",
+  },
+  {
+    id: "sb-2324",
+    year: "RY 2023–24",
+    title: "Annual Club Scrapbook 2023–24",
+    president: "Rtr. Hari Prasath",
+    theme: "Rise Together, Soar Beyond",
+    file: "/assets/scrapbooks/rac-kahe-scrapbook-23-24.pdf",
+    downloadName: "RaC_KAHE_Scrapbook_23-24.pdf",
+    fileSize: "24.5 MB",
   },
 ];
 

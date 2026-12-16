@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { CLUB, PRESIDENTS } from "@/lib/data";
+import { ScrapbooksSection } from "@/components/home/ScrapbooksSection";
 
 export const metadata: Metadata = {
   title: "Club History & Leadership Heritage",
@@ -29,7 +30,7 @@ export default function HistoryPage() {
             </span>
             <span className="w-8 h-px bg-[var(--border-gold)]" />
             <span className="text-xs uppercase tracking-widest text-[var(--muted-foreground)]">
-              Since 2015
+              Since {CLUB.founded}
             </span>
           </div>
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-[var(--foreground)] mb-6">
@@ -82,6 +83,10 @@ export default function HistoryPage() {
             </div>
           ))}
         </div>
+      </div>
+
+      <div className="mt-16">
+        <ScrapbooksSection />
       </div>
     </div>
   );

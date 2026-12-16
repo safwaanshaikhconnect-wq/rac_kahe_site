@@ -35,21 +35,33 @@ export function ContactCTA() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <Link
-                href="/contact"
+              <a
+                href={`mailto:${CLUB.socials.email}?subject=${encodeURIComponent(
+                  "Membership Inquiry — Rotaract Club of KAHE"
+                )}`}
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-md bg-[var(--gold)] text-[var(--background)] font-semibold text-sm tracking-wide transition-all duration-200 hover:bg-[var(--gold-light)] hover:shadow-lg hover:shadow-[var(--gold)]/20 active:scale-[0.98]"
               >
                 <span>Apply for Membership</span>
                 <ArrowUpRight size={18} />
-              </Link>
+              </a>
 
               <a
-                href={`mailto:${CLUB.socials.email}`}
+                href={`mailto:${CLUB.socials.email}?subject=${encodeURIComponent(
+                  "Partnership & Collaboration — Rotaract Club of KAHE"
+                )}`}
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-md border border-[var(--border)] text-[var(--foreground)] font-medium text-sm tracking-wide transition-all duration-200 hover:bg-[var(--surface-2)] hover:border-white/20 active:scale-[0.98]"
               >
                 <Mail size={16} />
                 <span>Partner with Us</span>
               </a>
+
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 px-5 py-4 text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)] hover:text-[var(--gold)] transition-colors"
+              >
+                <span>Contact Form</span>
+                <ArrowUpRight size={14} />
+              </Link>
             </div>
           </div>
 
@@ -92,7 +104,7 @@ export function ContactCTA() {
                       <br />
                       Sponsored by {CLUB.sponsorClub}
                       <br />
-                      Club ID: [TODO: Rotary Club ID]
+                      Club ID: {CLUB.clubId}
                     </p>
                   </div>
                 </div>
@@ -106,12 +118,20 @@ export function ContactCTA() {
                     <h4 className="font-semibold text-sm text-[var(--foreground)] mb-1">
                       Direct Inquiries
                     </h4>
-                    <p className="text-xs text-[var(--muted-foreground)] mb-1">
+                    <a
+                      href={`mailto:${CLUB.socials.email}`}
+                      className="block text-xs text-[var(--muted-foreground)] hover:text-[var(--gold)] transition-colors mb-1"
+                    >
                       {CLUB.socials.email}
-                    </p>
-                    <p className="text-xs text-[var(--muted-foreground)]">
-                      Instagram: {CLUB.socials.instagram ? "@rotaract_kahe" : "[TODO]"}
-                    </p>
+                    </a>
+                    <a
+                      href={CLUB.socials.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block text-xs text-[var(--muted-foreground)] hover:text-[var(--gold)] transition-colors"
+                    >
+                      Instagram: {CLUB.socials.instagramHandle}
+                    </a>
                   </div>
                 </div>
               </div>
