@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Mail, Phone } from "lucide-react";
 import { CLUB, TEAM, type TeamMember } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -111,6 +111,36 @@ export default function TeamPage() {
                         <h3 className="font-display text-lg sm:text-xl font-bold text-[var(--foreground)] tracking-tight group-hover:text-[var(--gold-light)] transition-colors">
                           {member.name}
                         </h3>
+
+                        {(member.phone || member.email) && (
+                          <div className="mt-4 space-y-2">
+                            {member.phone && (
+                              <a
+                                href={`tel:${member.phone.replace(/\s+/g, "")}`}
+                                className="flex items-center gap-2 text-xs font-mono text-[var(--muted-foreground)] hover:text-[var(--gold)] transition-colors"
+                              >
+                                <Phone
+                                  size={13}
+                                  className="text-[var(--gold)] shrink-0"
+                                />
+                                <span>{member.phone}</span>
+                              </a>
+                            )}
+                            {member.email && (
+                              <a
+                                href={`mailto:${member.email}`}
+                                title={member.email}
+                                className="flex items-center gap-2 text-xs text-[var(--muted-foreground)] hover:text-[var(--gold)] transition-colors min-w-0"
+                              >
+                                <Mail
+                                  size={13}
+                                  className="text-[var(--gold)] shrink-0"
+                                />
+                                <span className="truncate">{member.email}</span>
+                              </a>
+                            )}
+                          </div>
+                        )}
                       </div>
                       <div className="mt-5 pt-3 border-t border-[var(--border)] flex items-center justify-between text-[11px] font-mono text-[var(--muted-foreground)]">
                         <span>{member.tenure}</span>

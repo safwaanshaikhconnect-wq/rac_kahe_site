@@ -466,35 +466,37 @@ export interface TeamMember {
   department: string;
   image: string | null;
   tenure: string;
+  phone?: string;
+  email?: string;
 }
 
 export const TEAM: TeamMember[] = [
   { name: "Prof. Dr. Kalaikeselvan", role: "Faculty Coordinator", department: "Institutional & Advisory", image: "/assets/board-release/kalaikeselvan.png", tenure: "RY 2026–27" },
   { name: "Rtr. PP. MKR Hari Prasath", role: "Club Advisor", department: "Institutional & Advisory", image: "/assets/board-release/hari.png", tenure: "RY 2026–27" },
-  { name: "Rtr. Mohammed Safwaan", role: "President", department: "Secretariat & Executive", image: "/assets/board-release/safwaan.png", tenure: "RY 2026–27" },
-  { name: "Rtr. Bharani Krishna", role: "Secretary", department: "Secretariat & Executive", image: "/assets/board-release/bharani.png", tenure: "RY 2026–27" },
+  { name: "Rtr. Mohammed Safwaan", role: "President", department: "Secretariat & Executive", image: "/assets/board-release/safwaan.png", tenure: "RY 2026–27", phone: "+91 70926 26258", email: "safwaanshaikh.connect@gmail.com" },
+  { name: "Rtr. Bharani Krishna", role: "Secretary", department: "Secretariat & Executive", image: "/assets/board-release/bharani.png", tenure: "RY 2026–27", phone: "+91 63820 87247", email: "bharanikrishna37@gmail.com" },
   { name: "Rtr. Karthick Chandrasekar", role: "Immediate Past President & RLF", department: "Secretariat & Executive", image: "/assets/board-release/karthcik.png", tenure: "RY 2026–27" },
-  { name: "Rtr. Giri S", role: "Vice President", department: "Secretariat & Executive", image: "/assets/board-release/giri.png", tenure: "RY 2026–27" },
-  { name: "Rtr. Rineesha A", role: "Joint Secretary", department: "Secretariat & Executive", image: "/assets/board-release/rineesha.png", tenure: "RY 2026–27" },
-  { name: "Rtr. Vishnu Prasath", role: "Special Aide & Membership Chair", department: "Secretariat & Executive", image: "/assets/board-release/vishnu.png", tenure: "RY 2026–27" },
-  { name: "Rtr. Roshitha B", role: "Treasurer", department: "Special Portfolios", image: "/assets/board-release/roshitha.png", tenure: "RY 2026–27" },
-  { name: "Rtr. L Mohammed Sajad", role: "Sergeant-at-Arms", department: "Special Portfolios", image: "/assets/board-release/sajaad.png", tenure: "RY 2026–27" },
-  { name: "Rtr. S. Shahinthaneem", role: "Chair – All Avenues", department: "Special Portfolios", image: "/assets/board-release/shahinthanseem.png", tenure: "RY 2026–27" },
-  { name: "Rtr. Vishal", role: "Chair – District Priority Project", department: "District Priority Projects", image: "/assets/board-release/vishal.png", tenure: "RY 2026–27" },
-  { name: "Rtr. Kiruthik M N", role: "Director – District Priority Projects", department: "District Priority Projects", image: "/assets/board-release/kiruthik.png", tenure: "RY 2026–27" },
-  { name: "Rtr. Sudeep K", role: "Chair – Club Service", department: "Avenues of Service", image: "/assets/board-release/sudeep.png", tenure: "RY 2026–27" },
-  { name: "Rtr. Akshita", role: "Director – Club Service", department: "Avenues of Service", image: "/assets/board-release/akshita.png", tenure: "RY 2026–27" },
-  { name: "Rtr. Akhash Ram N", role: "Chair – Community Service", department: "Avenues of Service", image: "/assets/board-release/akhash.png", tenure: "RY 2026–27" },
-  { name: "Rtr. A. Udit", role: "Director – Community Service", department: "Avenues of Service", image: "/assets/board-release/udit.png", tenure: "RY 2026–27" },
+  { name: "Rtr. Giri S", role: "Vice President", department: "Secretariat & Executive", image: "/assets/board-release/giri.png", tenure: "RY 2026–27", phone: "+91 88381 91703", email: "rtr.giri07@gmail.com" },
+  { name: "Rtr. Rineesha A", role: "Joint Secretary", department: "Secretariat & Executive", image: "/assets/board-release/rineesha.png", tenure: "RY 2026–27", phone: "+91 75300 19460", email: "rtrrineesha@gmail.com" },
+  { name: "Rtr. Vishnu Prasath", role: "Special Aide & Membership Chair", department: "Secretariat & Executive", image: "/assets/board-release/vishnu.png", tenure: "RY 2026–27", phone: "+91 87546 90833", email: "rtr.vishnuprasath.kahe@gmail.com" },
+  { name: "Rtr. Roshitha B", role: "Treasurer", department: "Special Portfolios", image: "/assets/board-release/roshitha.png", tenure: "RY 2026–27", phone: "+91 70102 26880", email: "rtr.roshitha.kahe@gmail.com" },
+  { name: "Rtr. L Mohammed Sajad", role: "Sergeant-at-Arms", department: "Special Portfolios", image: "/assets/board-release/sajaad.png", tenure: "RY 2026–27", phone: "+91 96007 04801", email: "rtr.mohammedsajadl.kahe@gmail.com" },
+  { name: "Rtr. S. Shahinthaneem", role: "Chair – All Avenues", department: "Special Portfolios", image: "/assets/board-release/shahinthanseem.png", tenure: "RY 2026–27", phone: "+91 75300 72886", email: "rtr.shahinthanseem.kahe@gmail.com" },
+  { name: "Rtr. Vishal", role: "Chair – District Priority Project", department: "District Priority Projects", image: "/assets/board-release/vishal.png", tenure: "RY 2026–27", phone: "+91 63857 25189", email: "vishalmr295@gmail.com" },
+  { name: "Rtr. Kiruthik M N", role: "Director – District Priority Projects", department: "District Priority Projects", image: "/assets/board-release/kiruthik.png", tenure: "RY 2026–27", phone: "+91 88257 01036", email: "rtr.kiruthik.kahe@gmail.com" },
+  { name: "Rtr. Sudeep K", role: "Chair – Club Service", department: "Avenues of Service", image: "/assets/board-release/sudeep.png", tenure: "RY 2026–27", phone: "+91 73959 89822", email: "rtr.sudeep07@gmail.com" },
+  { name: "Rtr. Akshita", role: "Director – Club Service", department: "Avenues of Service", image: "/assets/board-release/akshita.png", tenure: "RY 2026–27", phone: "+91 63790 99306", email: "rtr.akshita.kahe@gmail.com" },
+  { name: "Rtr. Akhash Ram N", role: "Chair – Community Service", department: "Avenues of Service", image: "/assets/board-release/akhash.png", tenure: "RY 2026–27", phone: "+91 90258 89492", email: "rtr.akhashram.kahe@gmail.com" },
+  { name: "Rtr. A. Udit", role: "Director – Community Service", department: "Avenues of Service", image: "/assets/board-release/udit.png", tenure: "RY 2026–27", phone: "+91 77083 53689", email: "rtr.udit.kahe@gmail.com" },
   { name: "Rtr. Mohamed Jamseeth", role: "Chair – International Service", department: "Avenues of Service", image: "/assets/board-release/jamsheeth.png", tenure: "RY 2026–27" },
-  { name: "Rtr. Ann Thomas", role: "Director – International Service", department: "Avenues of Service", image: "/assets/board-release/ann-thomas.png", tenure: "RY 2026–27" },
-  { name: "Rtr. Anu Lakshmi S", role: "Chair – Professional Development", department: "Avenues of Service", image: "/assets/board-release/anu-lakshmi.png", tenure: "RY 2026–27" },
-  { name: "Rtr. Meenakshi K", role: "Director – Professional Service", department: "Avenues of Service", image: "/assets/board-release/meenakshi.png", tenure: "RY 2026–27" },
-  { name: "Rtr. V Aakash", role: "Chair – Social Media & Editor", department: "Media & PR", image: "/assets/board-release/aakash.png", tenure: "RY 2026–27" },
-  { name: "Rtr. Deepak", role: "Chair – Web Service & TRF", department: "Media & PR", image: "/assets/board-release/deepak.png", tenure: "RY 2026–27" },
-  { name: "Rtr. Yokesh B R", role: "Chair – Public Relations", department: "Media & PR", image: "/assets/board-release/yokesh.png", tenure: "RY 2026–27" },
-  { name: "Rtr. Vikas", role: "Chair – Blood Donor Wing", department: "Campus Outreach", image: "/assets/board-release/vikash.png", tenure: "RY 2026–27" },
-  { name: "Rtr. Assmitha B", role: "Chair – Campus Engagement", department: "Campus Outreach", image: "/assets/board-release/assmitha.png", tenure: "RY 2026–27" },
+  { name: "Rtr. Ann Thomas", role: "Director – International Service", department: "Avenues of Service", image: "/assets/board-release/ann-thomas.png", tenure: "RY 2026–27", phone: "+91 62381 60155", email: "rtr.ann.kahe@gmail.com" },
+  { name: "Rtr. Anu Lakshmi S", role: "Chair – Professional Development", department: "Avenues of Service", image: "/assets/board-release/anu-lakshmi.png", tenure: "RY 2026–27", phone: "+91 90803 57151", email: "rtr.anulakshmi26@gmail.com" },
+  { name: "Rtr. Meenakshi K", role: "Director – Professional Service", department: "Avenues of Service", image: "/assets/board-release/meenakshi.png", tenure: "RY 2026–27", phone: "+91 93632 97409", email: "rtr.meenakshi26@gmail.com" },
+  { name: "Rtr. V Aakash", role: "Chair – Social Media & Editor", department: "Media & PR", image: "/assets/board-release/aakash.png", tenure: "RY 2026–27", phone: "+91 73970 62220", email: "rtr.aakash.kahe@gmail.com" },
+  { name: "Rtr. Deepak", role: "Chair – Web Service & TRF", department: "Media & PR", image: "/assets/board-release/deepak.png", tenure: "RY 2026–27", phone: "+91 88386 67523", email: "rtr.deepak.kahe@gmail.com" },
+  { name: "Rtr. Yokesh B R", role: "Chair – Public Relations", department: "Media & PR", image: "/assets/board-release/yokesh.png", tenure: "RY 2026–27", phone: "+91 93457 72744", email: "rtr.yokesh13@gmail.com" },
+  { name: "Rtr. Vikas", role: "Chair – Blood Donor Wing", department: "Campus Outreach", image: "/assets/board-release/vikash.png", tenure: "RY 2026–27", phone: "+91 99654 17200", email: "rtr.vikas.kahe@gmail.com" },
+  { name: "Rtr. Assmitha B", role: "Chair – Campus Engagement", department: "Campus Outreach", image: "/assets/board-release/assmitha.png", tenure: "RY 2026–27", phone: "+91 87789 46846", email: "rtr.assmitha.kahe@gmail.com" },
 ];
 
 export interface JournalArticle {
